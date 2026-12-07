@@ -1,0 +1,200 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+# 총무 지출 관리: 영수증 사진을 읽어 지출 내역으로 저장
+# AWS로 넘어가는 값(Description 등)에는 한글을 쓰지 않는다. 한국어 Windows의 SAM CLI가 cp949로 다뤄 콘솔에 ??로 깨진다.
+# (주석은 AWS로 넘어가지 않아서 한글이어도 된다)
+
+# 배포: 프로젝트 루트에서 (설정은 samconfig.toml)
+#   sam build
+#   sam deploy --parameter-overrides CodeVersion=$(git rev-parse --short HEAD)
+# 정리: S3 버킷을 비운 뒤 sam delete
+#
+# 테이블 구조와 이유는 docs/피드백_반영계획.md 1장, 4장
+
+Parameters:
+  ClaudeApiKeyParam:
+    Type: String
+    Default: chongmu/anthropic-api-key # Claude API 키를 넣어 둔 SSM 파라미터 이름 (앞의 / 없이). 키는 이영서가 SecureString으로 넣는다
+  CodeVersion:
+    Type: String
+    Default: unknown # 배포한 커밋 번호. 요청 로그의 code_version이 된다
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [x86_64]
+    MemorySize: 512
+    Timeout: 29 # API Gateway 제한(30초)보다 짧게
+
+Resources:
+  # [사진] 브라우저가 서명된 POST(크기·형식 조건, 5분)로 바로 올린다. 공개 차단, 암호화, 180일 뒤 삭제
+  PhotoBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub chongmu-receipts-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      LifecycleConfiguration:
+        Rules:
+          - Id: delete-receipts-after-180-days
+            Status: Enabled
+            Prefix: receipts/
+            ExpirationInDays: 180
+      # 화면 주소의 POST만 받는다. 이게 빠지면 curl은 되는데 브라우저에서만 올리기가 실패한다
+      # (원본 비교 창은 <img>로 열어서 GET에는 CORS가 필요 없다)
+      CorsConfiguration:
+        CorsRules:
+          - AllowedOrigins:
+              - !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com
+            AllowedMethods: [POST]
+            AllowedHeaders: ["*"]
+            MaxAge: 3000
+
+  # [지출 내역] 키 request_id.
+  # 카테고리 목록은 by_project 인덱스(project_key = owner#카테고리, paid_at)로 결제 일시 순.
+  # paid_at은 SUCCEEDED일 때만 써서, 실패·처리 중인 건은 인덱스에 들어가지 않는다(희소 인덱스)
+  ReceiptTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: request_id, AttributeType: S}
+        - {AttributeName: project_key, AttributeType: S}
+        - {AttributeName: paid_at, AttributeType: S}
+      KeySchema:
+        - {AttributeName: request_id, KeyType: HASH}
+      GlobalSecondaryIndexes:
+        - IndexName: by_project
+          KeySchema:
+            - {AttributeName: project_key, KeyType: HASH}
+            - {AttributeName: paid_at, KeyType: RANGE}
+          Projection:
+            ProjectionType: ALL
+
+  # [카테고리(사업명)] 단체(owner)마다 따로. 키 owner + name
+  CategoryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: owner, AttributeType: S}
+        - {AttributeName: name, AttributeType: S}
+      KeySchema:
+        - {AttributeName: owner, KeyType: HASH}
+        - {AttributeName: name, KeyType: RANGE}
+
+  # 누구나 단체를 만들 수 있어서, Claude 비용을 쓰게 만드는 남용을 단계 제한으로 막는다
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 10
+
+  # [서버] FastAPI 앱 하나를 Mangum으로 감싸 모든 경로를 받는다
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: makefile # 루트의 Makefile 참고 (server/와 web/을 나란히 넣는다)
+    Properties:
+      CodeUri: ..
+      Handler: lambda_entry.handler
+      AutoPublishAlias: live
+      Environment:
+        Variables:
+          # 버킷은 이름을 직접 적는다 (!Ref를 쓰면 버킷 CORS ↔ API 주소가 서로를 기다린다)
+          BUCKET_NAME: !Sub chongmu-receipts-${AWS::AccountId}
+          TABLE_NAME: !Ref ReceiptTable
+          CATEGORY_TABLE_NAME: !Ref CategoryTable
+          CLAUDE_API_KEY_PARAM: !Sub /${ClaudeApiKeyParam}
+          CODE_VERSION: !Ref CodeVersion
+      # 최소 권한: 이 버킷, 이 두 테이블(인덱스 포함), 이 파라미터만
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Sub chongmu-receipts-${AWS::AccountId}
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ReceiptTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CategoryTable
+        - SSMParameterReadPolicy:
+            ParameterName: !Ref ClaudeApiKeyParam
+      Events:
+        All:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+
+  # 로그 보존 14일 (만들지 않으면 Lambda가 무기한 보존으로 만든다)
+  ApiFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${ApiFunction}
+      RetentionInDays: 14
+
+  # main.py의 record()가 로그 한 줄에 실어 보내는 지표(EMF)로 울린다.
+  # 확인: 영수증이 아닌 사진을 3번 올리면 "경보" 상태가 된다
+  ErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: chongmu-error-count # 5분 동안 오류 응답이 3건 이상
+      Namespace: Chongmu
+      MetricName: error_count
+      Dimensions:
+        - {Name: service, Value: receipts}
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+
+  # 운영 화면 하나: 요청 결과(성공·오류), 지연 p50/p95, 알람, Lambda 상태, 최근 요청 로그.
+  # 성공·오류와 지연 칸은 main.py의 record()가 보내는 지표(EMF)라 영수증 읽기까지 간 요청만 센다. Lambda 칸은 AWS가 자동으로 모으는 지표
+  Dashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: chongmu
+      DashboardBody: !Sub |
+        {
+          "widgets": [
+            {"type": "metric", "x": 0, "y": 0, "width": 8, "height": 6,
+             "properties": {"title": "Receipt extractions (5 min)", "region": "${AWS::Region}", "view": "timeSeries", "stat": "Sum", "period": 300,
+                            "metrics": [["Chongmu", "success_count", "service", "receipts", {"label": "succeeded", "color": "#2ca02c"}],
+                                        ["Chongmu", "error_count", "service", "receipts", {"label": "failed", "color": "#d62728"}]]}},
+            {"type": "metric", "x": 8, "y": 0, "width": 8, "height": 6,
+             "properties": {"title": "Latency (ms)", "region": "${AWS::Region}", "view": "timeSeries", "period": 300,
+                            "metrics": [["Chongmu", "latency_ms", "service", "receipts", {"stat": "p50", "label": "p50"}],
+                                        ["Chongmu", "latency_ms", "service", "receipts", {"stat": "p95", "label": "p95"}]]}},
+            {"type": "alarm", "x": 16, "y": 0, "width": 8, "height": 6,
+             "properties": {"title": "Alarm", "alarms": ["${ErrorAlarm.Arn}"]}},
+            {"type": "metric", "x": 0, "y": 6, "width": 12, "height": 6,
+             "properties": {"title": "Lambda invocations / errors / throttles", "region": "${AWS::Region}", "view": "timeSeries", "stat": "Sum", "period": 300,
+                            "metrics": [["AWS/Lambda", "Invocations", "FunctionName", "${ApiFunction}"],
+                                        ["AWS/Lambda", "Errors", "FunctionName", "${ApiFunction}"],
+                                        ["AWS/Lambda", "Throttles", "FunctionName", "${ApiFunction}"]]}},
+            {"type": "metric", "x": 12, "y": 6, "width": 12, "height": 6,
+             "properties": {"title": "Lambda duration (ms)", "region": "${AWS::Region}", "view": "timeSeries", "period": 300,
+                            "metrics": [["AWS/Lambda", "Duration", "FunctionName", "${ApiFunction}", {"stat": "p50", "label": "p50"}],
+                                        ["AWS/Lambda", "Duration", "FunctionName", "${ApiFunction}", {"stat": "p95", "label": "p95"}]]}},
+            {"type": "log", "x": 0, "y": 12, "width": 24, "height": 6,
+             "properties": {"title": "Recent requests", "region": "${AWS::Region}", "view": "table",
+                            "query": "SOURCE '/aws/lambda/${ApiFunction}' | fields @timestamp, request_id, status, error_type, latency_ms, code_version | filter ispresent(status) | sort @timestamp desc | limit 20"}}
+          ]
+        }
+
+Outputs:
+  ApiUrl: # 화면과 API 주소
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/
+  BucketName:
+    Value: !Ref PhotoBucket
+  TableName:
+    Value: !Ref ReceiptTable
+  CategoryTableName:
+    Value: !Ref CategoryTable

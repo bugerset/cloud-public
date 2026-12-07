@@ -1,0 +1,35 @@
+# PR을 열거나 커밋을 더 올릴 때마다 GitHub 서버에서 테스트와 평가 게이트를 돌린다
+# AWS 자격 증명도 API 키도 쓰지 않음 (Claude·저장소는 가짜, 게이트는 저장된 결과로만 판정). 배포도 안 함
+name: test
+
+on:
+  pull_request:
+
+# 코드를 읽기만 함
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 저장소 코드 내려받기
+      - uses: actions/checkout@v4
+
+      # 로컬 .venv와 같은 파이썬 버전
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements-dev.txt
+
+      # SAM 템플릿 검사 (AWS에 접속하지 않음)
+      - run: pip install cfn-lint==1.61.0 && cfn-lint infra/template.yaml
+
+      # tests/ 142개
+      - run: python -m pytest -v
+
+      # 지금 프롬프트의 최근 평가 결과가 총액·일시 95%, 품목 85%를 넘는지 (못 넘으면 종료 코드 1 -> 빨간색)
+      - run: python model/eval/run_eval.py --gate

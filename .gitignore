@@ -1,0 +1,23 @@
+# 비밀정보
+.env
+.env.*
+!.env.example
+
+# 파이썬
+.venv/
+__pycache__/
+.pytest_cache/
+
+# macOS, 편집기
+.DS_Store
+.vscode/
+.idea/
+
+# 과제 양식 그림 (제출용 원본이 아님)
+수행계획서.png
+
+# 서버가 쌓는 사진과 DB
+/data/
+
+# sam build 결과
+.aws-sam/

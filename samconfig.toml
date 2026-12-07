@@ -1,0 +1,23 @@
+# Read by `sam build` / `sam deploy`. Run from the project root.
+#   sam build
+#   sam deploy --parameter-overrides CodeVersion=$(git rev-parse --short HEAD)
+# Keep this file ASCII only: SAM CLI on Korean Windows reads it as cp949.
+version = 0.1
+
+[default.global.parameters]
+stack_name = "chongmu"
+region = "ap-northeast-2"
+
+[default.build.parameters]
+template_file = "infra/template.yaml"
+use_container = true
+# Run the Makefile on the mounted project folder instead of copying it into the container first.
+# Copying the whole root (.venv has 16k+ files) took 15+ minutes; this takes under a minute.
+# The Makefile only writes to ARTIFACTS_DIR, so the project folder is not changed.
+build_in_source = true
+
+[default.deploy.parameters]
+resolve_s3 = true
+s3_prefix = "chongmu"
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true

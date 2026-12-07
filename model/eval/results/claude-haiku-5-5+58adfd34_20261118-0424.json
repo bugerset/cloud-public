@@ -1,0 +1,638 @@
+{
+  "model_version": "claude-haiku-5-5+58adfd34",
+  "summary": {
+    "total": 1.0,
+    "paid_at": 1.0,
+    "items": 1.0
+  },
+  "results": {
+    "hf_001.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "Starfield 유니클로",
+        "paid_at": "2025-10-03 16:47",
+        "total": 60000,
+        "items": [
+          {
+            "name": "유니클로(과세)",
+            "unit_price": 60000,
+            "quantity": 1,
+            "amount": 60000
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_002.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "BUTTER",
+        "paid_at": "2025-10-03 16:59",
+        "total": 3120,
+        "items": [
+          {
+            "name": "아이팝 가방에 쏙 포켓 물티슈 8개입 SET",
+            "unit_price": 3900,
+            "quantity": 1,
+            "amount": 3900
+          },
+          {
+            "name": "행사 할인",
+            "unit_price": -780,
+            "quantity": 1,
+            "amount": -780
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_003.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "현대백화점 무역센터점",
+        "paid_at": "2025-10-03 15:26",
+        "total": 36000,
+        "items": [
+          {
+            "name": "송 메밀국수정식",
+            "unit_price": 17000,
+            "quantity": 1,
+            "amount": 17000
+          },
+          {
+            "name": "송 치즈돈까스",
+            "unit_price": 19000,
+            "quantity": 1,
+            "amount": 19000
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_004.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": null,
+        "paid_at": "2025-10-02 18:18",
+        "total": 30600,
+        "items": [
+          {
+            "name": "우삼겹 포케볼",
+            "unit_price": 9400,
+            "quantity": 1,
+            "amount": 9400
+          },
+          {
+            "name": "우삼겹메밀면 누들볼",
+            "unit_price": 9300,
+            "quantity": 1,
+            "amount": 9300
+          },
+          {
+            "name": "튜나 치아바타 샌드위치",
+            "unit_price": 6900,
+            "quantity": 1,
+            "amount": 6900
+          },
+          {
+            "name": "단호박 크림스프",
+            "unit_price": 4900,
+            "quantity": 1,
+            "amount": 4900
+          },
+          {
+            "name": "포장비",
+            "unit_price": 100,
+            "quantity": 1,
+            "amount": 100
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_005.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "신세계 SSG도곡 SHINSEGAE FOOD MARKET",
+        "paid_at": "2025-10-02 13:46",
+        "total": 100000,
+        "items": [
+          {
+            "name": "*해인꽃농원(면세)",
+            "unit_price": 100000,
+            "quantity": 1,
+            "amount": 100000
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_006.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "청년다방(선릉역점)",
+        "paid_at": "2025-10-01 18:49",
+        "total": 25500,
+        "items": [
+          {
+            "name": "불향차돌떡볶이",
+            "unit_price": 17500,
+            "quantity": 1,
+            "amount": 17500
+          },
+          {
+            "name": "찰순대",
+            "unit_price": 4000,
+            "quantity": 1,
+            "amount": 4000
+          },
+          {
+            "name": "쫄면사리",
+            "unit_price": 2000,
+            "quantity": 1,
+            "amount": 2000
+          },
+          {
+            "name": "콜라",
+            "unit_price": 2000,
+            "quantity": 1,
+            "amount": 2000
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_007.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "공차 선릉중앙점",
+        "paid_at": "2025-10-01 18:58",
+        "total": 10800,
+        "items": [
+          {
+            "name": "미니펄 망고 밀크 + 리얼망고 L",
+            "unit_price": 6000,
+            "quantity": 1,
+            "amount": 6000
+          },
+          {
+            "name": "미니펄 망고 밀크 + 리얼망고 L",
+            "unit_price": 6000,
+            "quantity": 1,
+            "amount": 6000
+          },
+          {
+            "name": "제휴할인",
+            "unit_price": -1200,
+            "quantity": 1,
+            "amount": -1200
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_008.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "공차 선릉중앙점",
+        "paid_at": "2025-10-01 19:00",
+        "total": 10530,
+        "items": [
+          {
+            "name": "미니펄 망고 크러쉬",
+            "unit_price": 5700,
+            "quantity": 1,
+            "amount": 5700
+          },
+          {
+            "name": "미니펄 망고 밀크 + 리얼망고 L",
+            "unit_price": 6000,
+            "quantity": 1,
+            "amount": 6000
+          },
+          {
+            "name": "제휴할인",
+            "unit_price": -1170,
+            "quantity": 1,
+            "amount": -1170
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_009.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "이마트에브리데이 서초내곡점",
+        "paid_at": "2025-10-04 16:54",
+        "total": 7000,
+        "items": [
+          {
+            "name": "떡붕어싸만코",
+            "unit_price": 2000,
+            "quantity": 5,
+            "amount": 10000
+          },
+          {
+            "name": "샌드류5개5천",
+            "unit_price": -5000,
+            "quantity": 1,
+            "amount": -5000
+          },
+          {
+            "name": "롯데 월드콘 말차 160",
+            "unit_price": 2000,
+            "quantity": 1,
+            "amount": 2000
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_010.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "153구포국수(선릉역점)",
+        "paid_at": "2025-10-04 20:59",
+        "total": 14500,
+        "items": [
+          {
+            "name": "참치마요김밥",
+            "unit_price": 6000,
+            "quantity": 1,
+            "amount": 6000
+          },
+          {
+            "name": "쫄면",
+            "unit_price": 8500,
+            "quantity": 1,
+            "amount": 8500
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_011.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "CJ올리브영(주) 코엑스몰점",
+        "paid_at": "2025-10-03 16:34",
+        "total": 7500,
+        "items": [
+          {
+            "name": "바세린 립 테라피 오리지널 미니자 듀오",
+            "unit_price": 7500,
+            "quantity": 1,
+            "amount": 7500
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_012.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "호시타코야끼 대치점",
+        "paid_at": "2025-10-05 21:40",
+        "total": 14000,
+        "items": [
+          {
+            "name": "네기 타코 야끼 8알",
+            "unit_price": 6000,
+            "quantity": 1,
+            "amount": 6000
+          },
+          {
+            "name": "초강추:오리지널",
+            "unit_price": 0,
+            "quantity": 1,
+            "amount": 0
+          },
+          {
+            "name": "정통 타코 야끼 8알",
+            "unit_price": 5500,
+            "quantity": 1,
+            "amount": 5500
+          },
+          {
+            "name": "best:오리지널",
+            "unit_price": 0,
+            "quantity": 1,
+            "amount": 0
+          },
+          {
+            "name": "까르보불닭볶음면(비조리컵라면)",
+            "unit_price": 2500,
+            "quantity": 1,
+            "amount": 2500
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_013.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "첫걸음산부인과의원",
+        "paid_at": "2025-10-01 11:08",
+        "total": 17300,
+        "items": []
+      },
+      "needs_review": true,
+      "error_type": null
+    },
+    "hf_014.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "COS 현대코엑스점",
+        "paid_at": "2025-09-21 15:47",
+        "total": 157600,
+        "items": []
+      },
+      "needs_review": true,
+      "error_type": null
+    },
+    "hf_015.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "UNIQLO 스타필드 코엑스몰점",
+        "paid_at": "2025-10-03 16:47",
+        "total": 60000,
+        "items": [
+          {
+            "name": "수플레얀스탠드칼라가디건",
+            "unit_price": 59900,
+            "quantity": 1,
+            "amount": 59900
+          },
+          {
+            "name": "Shopping bag",
+            "unit_price": 100,
+            "quantity": 1,
+            "amount": 100
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_016.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "COS 현대 무역센터점",
+        "paid_at": "2025-09-21 15:47",
+        "total": 157600,
+        "items": [
+          {
+            "name": "저지 S 노란색",
+            "unit_price": 135000,
+            "quantity": 1,
+            "amount": 135000
+          },
+          {
+            "name": "할인 30%",
+            "unit_price": -40500,
+            "quantity": 1,
+            "amount": -40500
+          },
+          {
+            "name": "저지 S 흰색",
+            "unit_price": 105000,
+            "quantity": 1,
+            "amount": 105000
+          },
+          {
+            "name": "할인 40%",
+            "unit_price": -42000,
+            "quantity": 1,
+            "amount": -42000
+          },
+          {
+            "name": "COS 쇼핑백",
+            "unit_price": 100,
+            "quantity": 1,
+            "amount": 100
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_017.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "광화문점",
+        "paid_at": "2025-10-05 16:50",
+        "total": 31400,
+        "items": [
+          {
+            "name": "리코타 샐러드",
+            "unit_price": 15800,
+            "quantity": 1,
+            "amount": 15800
+          },
+          {
+            "name": "케일청포도 주스",
+            "unit_price": 7800,
+            "quantity": 1,
+            "amount": 7800
+          },
+          {
+            "name": "케일바나나주스",
+            "unit_price": 7800,
+            "quantity": 1,
+            "amount": 7800
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_018.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "THE HYUNDAI",
+        "paid_at": "2025-10-05 18:20",
+        "total": 13000,
+        "items": [
+          {
+            "name": "꼬마김밥A",
+            "unit_price": 3500,
+            "quantity": 1,
+            "amount": 3500
+          },
+          {
+            "name": "고추장 떡볶이",
+            "unit_price": 9500,
+            "quantity": 1,
+            "amount": 9500
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_019.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "팀홀튼 광화문K-Twin타워점",
+        "paid_at": "2025-10-05 12:39",
+        "total": 23200,
+        "items": [
+          {
+            "name": "메이플 페스타 6팩",
+            "unit_price": 20100,
+            "quantity": 1,
+            "amount": 20100
+          },
+          {
+            "name": "메이플 페스타 6팩",
+            "unit_price": -3100,
+            "quantity": 1,
+            "amount": -3100
+          },
+          {
+            "name": "메이플 피칸 파이",
+            "unit_price": 0,
+            "quantity": 2,
+            "amount": 0
+          },
+          {
+            "name": "메이플딥 도넛",
+            "unit_price": 0,
+            "quantity": 1,
+            "amount": 0
+          },
+          {
+            "name": "메이플 크룰러",
+            "unit_price": 0,
+            "quantity": 1,
+            "amount": 0
+          },
+          {
+            "name": "로투스비스코프메이플",
+            "unit_price": 0,
+            "quantity": 1,
+            "amount": 0
+          },
+          {
+            "name": "브라우니 메이플 도넛",
+            "unit_price": 0,
+            "quantity": 1,
+            "amount": 0
+          },
+          {
+            "name": "아이스 메이플 라떼",
+            "unit_price": 6200,
+            "quantity": 1,
+            "amount": 6200
+          },
+          {
+            "name": "M",
+            "unit_price": 0,
+            "quantity": 1,
+            "amount": 0
+          },
+          {
+            "name": "매장컵",
+            "unit_price": 0,
+            "quantity": 1,
+            "amount": 0
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "hf_020.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "Starfield",
+        "paid_at": "2025-10-03 17:04",
+        "total": 3120,
+        "items": [
+          {
+            "name": "버터",
+            "unit_price": 3120,
+            "quantity": 1,
+            "amount": 3120
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    },
+    "real_001.jpg": {
+      "prediction": {
+        "is_receipt": true,
+        "store_name": "한성대학교 케이키친한상",
+        "paid_at": "2026-11-06 13:16",
+        "total": 341000,
+        "items": [
+          {
+            "name": "미역국세트",
+            "unit_price": 10000,
+            "quantity": 15,
+            "amount": 150000
+          },
+          {
+            "name": "왕새우튀김 우동",
+            "unit_price": 10000,
+            "quantity": 2,
+            "amount": 20000
+          },
+          {
+            "name": "육회비빔밥",
+            "unit_price": 10000,
+            "quantity": 9,
+            "amount": 90000
+          },
+          {
+            "name": "떡만두국",
+            "unit_price": 10000,
+            "quantity": 4,
+            "amount": 40000
+          },
+          {
+            "name": "육개장",
+            "unit_price": 10000,
+            "quantity": 1,
+            "amount": 10000
+          },
+          {
+            "name": "마파 연두부덮밥",
+            "unit_price": 10000,
+            "quantity": 1,
+            "amount": 10000
+          },
+          {
+            "name": "자장밥&탕수육세트",
+            "unit_price": 10000,
+            "quantity": 1,
+            "amount": 10000
+          },
+          {
+            "name": "돈까스성식",
+            "unit_price": 11000,
+            "quantity": 1,
+            "amount": 11000
+          }
+        ]
+      },
+      "needs_review": false,
+      "error_type": null
+    }
+  }
+}

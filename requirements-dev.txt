@@ -1,0 +1,7 @@
+# 테스트용: pip install -r requirements-dev.txt && pytest
+-r requirements.txt
+pytest
+httpx
+# AWS 버전 store 시험(tests/test_store_aws.py)용 가짜 S3·DynamoDB. 없으면 그 시험이 통째로 skip된다
+boto3
+moto[s3,dynamodb]
