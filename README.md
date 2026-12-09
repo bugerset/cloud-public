@@ -46,7 +46,7 @@ flowchart LR
 | 결제 일시 | 95% 이상 | 100% |
 | 품목 | 85% 이상 | 98.9% |
 | 비영수증 거절 | 5/5 | 5/5 |
-| 처리 시간 p95 | 10초 이내 | `[ ]` |
+| 처리 시간 p95 | 10초 이내 | 6 |
 
 업체명은 기준이 흔들려 판정에서 빼고 참고로만 출력한다.
 
@@ -82,7 +82,7 @@ sam deploy --parameter-overrides CodeVersion=$(git rev-parse --short HEAD)
 - API 키는 SSM에 암호화해 두고 저장소에는 올리지 않는다. Lambda 역할은 이 버킷·테이블·파라미터에만 접근한다.
 - 로그는 JSON 한 줄(`request_id`, 상태, `model_version`, `code_version`, 오류 유형, 지연, 토큰 수). 영수증 내용은 남기지 않는다.
 - 알람: 5분 동안 `error_count`가 3 이상. 요청 하나 추적은 Logs Insights에서 `filter request_id = "…"`.
-- 비용: 월 1,000장 기준 추정 $1 미만. 실측 `[ ]`.
+- 비용: 월 1,000장 기준 추정 $1 미만. 실측 $0.73.
 
 ## 폴더
 
